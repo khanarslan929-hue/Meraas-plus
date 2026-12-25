@@ -1,0 +1,20 @@
+{
+  "name": "میراث پلس",
+  "short_name": "میراث پلس",
+  "description": "پاکستانی زرعی و رہائشی پیمانوں کے ساتھ اسلامی وراثتی رقبہ کیلکولیٹر (فقہ حنفی و جعفریہ)",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b132b",
+  "theme_color": "#0b132b",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
