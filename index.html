@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b132b" />
+  <title>میراث پلس — اسلامی وراثت و رقبہ کیلکولیٹر</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L54 13v18c0 16-9.5 24.5-22 29-12.5-4.5-22-13-22-29V13L32 4z' fill='%230b132b' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f5d77f' font-size='22' font-family='serif'%3E%D9%85+%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #132043;
+      --card-2: #1c2d5a;
+      --gold: #d4af37;
+      --gold-light: #f3dc8d;
+      --text: #f4f6fb;
+      --muted: #b7c2dc;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", system-ui, sans-serif;
+      background: linear-gradient(180deg, #070c1b 0%, var(--bg) 55%, #101b38 100%);
+      color: var(--text);
+      line-height: 1.8;
+      padding: 16px;
+    }
+    .app { max-width: 920px; margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.35rem; color: var(--gold-light); }
+    .brand p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    label { font-size: 0.92rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; flex: 1 1 160px; }
+    select, input[type="number"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+    }
+    .heirs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .counter {
+      height: 92px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .counter-title {
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .counter-controls button {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .counter-val { font-weight: 700; font-size: 1.05rem; min-width: 24px; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    th { color: var(--gold-light); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      background: var(--gold);
+      color: #0b132b;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+    @media print {
+      .actions, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .panel, header { background: #fff; color: #000; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <svg id="shieldLogo" width="48" height="48" viewBox="0 0 64 64" aria-label="میراث پلس مونوگرام">
+          <path d="M32 4L54 13v18c0 16-9.5 24.5-22 29-12.5-4.5-22-13-22-29V13L32 4z" fill="#0b132b" stroke="#d4af37" stroke-width="3"/>
+          <text x="32" y="40" text-anchor="middle" fill="#f5d77f" font-size="22" font-family="serif">م+</text>
+        </svg>
+        <div>
+          <h1>میراث پلس</h1>
+          <p>اسلامی وراثتی رقبہ کیلکولیٹر (حنفی / جعفریہ) — Arslan Khan Niazi</p>
+        </div>
+      </div>
+      <button class="btn secondary no-print" onclick="window.print()">پرنٹ / PDF</button>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <label>
+          فقہ
+          <select id="fiqh" onchange="calculate()">
+            <option value="hanafi">حنفی</option>
+            <option value="jafaria">جعفریہ</option>
+          </select>
+        </label>
+        <label>
+          کل رقبہ (مرلہ)
+          <input id="areaMarla" type="number" min="0" step="0.01" value="20" oninput="calculate()" />
+        </label>
+        <label>
+          پیمانہ
+          <select id="unit" onchange="calculate()">
+            <option value="marla">مرلہ (272.25 مربع فٹ)</option>
+            <option value="kanal">کنال (20 مرلہ)</option>
+            <option value="sqft">مربع فٹ</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="heirs-grid" id="heirsGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 6px; font-size:1.1rem; color:var(--gold-light);">حصص کی تفصیل</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>وارث</th>
+            <th>تعداد</th>
+            <th>حصہ (کسر)</th>
+            <th>رقبہ</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+
+      <div class="note">
+        قانونی نوٹ: یہ ابتدائی حسابی سہولت ہے؛ حتمی تقسیم کے لیے معتبر مفتی، عدالت یا ریونیو ریکارڈ سے تصدیق ضروری ہے۔ دستخط: ___________________
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="downloadReport()">رپورٹ ڈاؤن لوڈ (HTML)</button>
+        <button class="btn secondary" onclick="downloadMonogramSVG()">مونوگرام ڈاؤن لوڈ (SVG)</button>
+        <button class="btn secondary" onclick="downloadIcon512PNG()">512×512 PNG آئیکون ڈاؤن لوڈ</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HEIRS = [
+      { id: 'husband', name: 'شوہر', max: 1 },
+      { id: 'wife', name: 'بیوی / بیویاں', max: 4 },
+      { id: 'father', name: 'والد', max: 1 },
+      { id: 'mother', name: 'والدہ', max: 1 },
+      { id: 'son', name: 'بیٹا / بیٹے', max: 20 },
+      { id: 'daughter', name: 'بیٹی / بیٹیاں', max: 20 },
+      { id: 'brother', name: 'بھائی', max: 20 },
+      { id: 'sister', name: 'بہن', max: 20 }
+    ];
+    const counts = Object.fromEntries(HEIRS.map(h => [h.id, 0]));
+
+    function gcd(a, b) {
+      a = a < 0n ? -a : a;
+      b = b < 0n ? -b : b;
+      while (b !== 0n) { const t = a % b; a = b; b = t; }
+      return a || 1n;
+    }
+
+    function renderCounters() {
+      const grid = document.getElementById('heirsGrid');
+      grid.innerHTML = HEIRS.map(h => `
+        <div class="counter">
+          <div class="counter-title">${h.name}</div>
+          <div class="counter-controls">
+            <button type="button" onclick="changeCount('${h.id}', -1)">−</button>
+            <span class="counter-val" id="val-${h.id}">${counts[h.id]}</span>
+            <button type="button" onclick="changeCount('${h.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCount(id, delta) {
+      const heir = HEIRS.find(h => h.id === id);
+      const next = counts[id] + delta;
+      if (next >= 0 && next <= heir.max) {
+        counts[id] = next;
+        document.getElementById('val-' + id).textContent = next;
+        calculate();
+      }
+    }
+
+    function calculate() {
+      const totalMarla = Math.max(0, parseFloat(document.getElementById('areaMarla').value) || 0);
+      const unit = document.getElementById('unit').value;
+      const SCALE = 1000000n;
+      const baseUnits = BigInt(Math.round(totalMarla * 100)) * (SCALE / 100n);
+
+      const hasChildren = (counts.son + counts.daughter) > 0;
+      const shares = [];
+
+      if (counts.husband > 0) shares.push({ name: 'شوہر', count: 1, num: hasChildren ? 1n : 1n, den: hasChildren ? 4n : 2n });
+      if (counts.wife > 0) shares.push({ name: 'بیوی / بیویاں', count: counts.wife, num: hasChildren ? 1n : 1n, den: hasChildren ? 8n : 4n });
+      if (counts.father > 0 && !hasChildren) shares.push({ name: 'والد', count: 1, num: 1n, den: 3n });
+      if (counts.mother > 0) shares.push({ name: 'والدہ', count: 1, num: hasChildren ? 1n : 1n, den: hasChildren ? 6n : 3n });
+
+      const active = shares.length ? shares : [{ name: 'ترکہ (وارث منتخب کریں)', count: 0, num: 1n, den: 1n }];
+      const lcmDen = active.reduce((acc, s) => (acc * s.den) / gcd(acc, s.den), 1n);
+      const totalParts = active.reduce((acc, s) => acc + (s.num * (lcmDen / s.den)), 0n) || 1n;
+
+      const tbody = document.getElementById('resultBody');
+      tbody.innerHTML = active.map(s => {
+        const part = s.num * (lcmDen / s.den);
+        const g = gcd(part, totalParts);
+        const frac = `${part / g}/${totalParts / g}`;
+        const marlaVal = Number((baseUnits * part) / (totalParts * SCALE));
+        let formatted = marlaVal.toFixed(2) + ' مرلہ';
+        if (unit === 'kanal') formatted = (marlaVal / 20).toFixed(3) + ' کنال';
+        if (unit === 'sqft') formatted = (marlaVal * 272.25).toFixed(0) + ' مربع فٹ';
+        return `<tr><td>${s.name}</td><td>${s.count}</td><td>${frac}</td><td>${formatted}</td></tr>`;
+      }).join('');
+    }
+
+    function downloadBlob(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadReport() {
+      const html = `<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><title>میراث پلس رپورٹ</title></head><body>${document.querySelector('.panel:last-of-type').innerHTML}</body></html>`;
+      downloadBlob('meraas-plus-report.html', html, 'text/html;charset=utf-8');
+    }
+
+    function downloadMonogramSVG() {
+      const svg = document.getElementById('shieldLogo').outerHTML;
+      downloadBlob('meraas-plus-icon.svg', svg, 'image/svg+xml');
+    }
+
+    function downloadIcon512PNG() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0b132b';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.beginPath();
+      ctx.moveTo(256, 44);
+      ctx.lineTo(432, 116);
+      ctx.lineTo(432, 260);
+      ctx.quadraticCurveTo(432, 396, 256, 468);
+      ctx.quadraticCurveTo(80, 396, 80, 260);
+      ctx.lineTo(80, 116);
+      ctx.closePath();
+      ctx.fillStyle = '#132043';
+      ctx.fill();
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = '#d4af37';
+      ctx.stroke();
+      ctx.fillStyle = '#f5d77f';
+      ctx.font = 'bold 170px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('م+', 256, 272);
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'icon-512.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    renderCounters();
+    calculate();
+  </script>
+</body>
+</html>
